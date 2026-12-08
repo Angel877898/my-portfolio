@@ -1,26 +1,126 @@
 @import "tailwindcss";
 
+/* Dark by default; data-theme overrides it. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --background: light-dark(#f6f8fa, #0d1117);
+  --surface: light-dark(#ffffff, #161b22);
+  --string: light-dark(#116329, #7ee787);
+  --keyword: light-dark(#8250df, #d2a8ff);
+  --foreground: light-dark(#1f2328, #e6edf3);
+  --muted: light-dark(#475569, #9da7b3);
+  --border: light-dark(#d0d7de, #30363d);
+  --accent: light-dark(#2563eb, #60a5fa);
 }
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-string: var(--string);
+  --color-keyword: var(--keyword);
+  --font-mono: var(--font-jetbrains);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-archivo);
+  --font-heading: var(--font-space-grotesk);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+}
+
+
+body {
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@layer components {
+  .window { background: var(--surface); border: 1px solid var(--border); border-radius: 0.75rem; overflow: hidden; }
+  .window-bar { display: flex; align-items: center; gap: 4rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); color: var(--muted); }
+  .dots { width: 0.7rem; height: 0.7rem; border-radius: 99px; background: #ff5f57; box-shadow: 1.1rem 0 #febc2e, 2.2rem 0 #28c840; }
+  .chip { background: color-mix(in srgb, var(--muted) 14%, transparent); color: var(--muted); border-radius: 0.375rem; padding: 0.25rem 0.75rem; font-size: 0.75rem; display: inline-flex; align-items: center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cursor { animation: blink 1s step-end infinite; }
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+@layer components {
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 1.25rem; overflow: hidden; transition: border-color 200ms, transform 200ms; }
+  .card:hover { border-color: var(--accent); }
+  .window { border-radius: 1.25rem; }
+  .hero { background-image: radial-gradient(at 0% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), radial-gradient(at 100% 100%, color-mix(in srgb, var(--keyword) 20%, transparent), transparent 60%); }
+  .gradient-text { background: linear-gradient(90deg, var(--accent), var(--keyword)); background-clip: text; -webkit-background-clip: text; color: transparent; width: fit-content; }
+}
+
+@layer components {
+  /* Buttons: accent border, solid bottom edge and a press effect. Tags stay flat. */
+  .btn { display: inline-flex; min-height: 2.75rem; cursor: pointer; align-items: center; gap: 0.5rem; padding: 0 1.25rem; border: 2px solid var(--accent); border-radius: 0.6rem; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--foreground); font-family: var(--font-jetbrains), monospace; font-size: 0.875rem; font-weight: 700; box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 55%, transparent); transition: transform 150ms, box-shadow 150ms, background-color 150ms; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 25%, var(--surface)); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  .btn-primary, .btn-primary:hover { background: var(--accent); color: var(--background); }
+  .btn-small { padding: 0 0.85rem; font-size: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .typing { display: inline-block; overflow: hidden; white-space: nowrap; width: calc(var(--chars) * 1ch); animation: typing calc(var(--chars) * 35ms) steps(var(--chars)); }
+}
+
+@keyframes typing { from { width: 0; } }
+
+/* Motion. Uses translate/scale so it never fights the hover transforms. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero boots up piece by piece */
+  #top > * { animation: rise 600ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  #top > :nth-child(2) { animation-delay: 120ms; }
+  #top > :nth-child(3) { animation-delay: 240ms; }
+  #top > :nth-child(4) { animation-delay: 320ms; }
+  #top > :nth-child(5) { animation-delay: 400ms; }
+  #top > :nth-child(6) { animation-delay: 480ms; }
+  #top > :nth-child(7) { animation-delay: 560ms; }
+
+  .gradient-text { background-size: 200% 100%; background-image: linear-gradient(90deg, var(--accent), var(--keyword), var(--accent)); animation: shimmer 6s linear infinite; }
+  [role="log"] > div { animation: rise 250ms ease-out; }
+  .live { animation: pulse 2s ease-in-out infinite; }
+  .card img { transition: scale 400ms ease; }
+  .card:hover img { scale: 1.05; }
+  #skills li { transition: translate 200ms, border-color 200ms; }
+  #skills li:hover { translate: 0 -4px; border-color: var(--accent); }
+  #skills li svg { transition: scale 200ms, rotate 200ms; }
+  #skills li:hover svg { scale: 1.2; rotate: -6deg; }
+
+  [data-spawn="wait"] { opacity: 0; }
+  [data-spawn="in"] { animation: spawn 650ms cubic-bezier(0.2, 0.9, 0.3, 1.2) var(--delay) backwards; }
+  main section[id] > p[data-spawn="in"] { animation: type-in 700ms steps(18) var(--delay) backwards; }
+
+  @supports (animation-timeline: scroll()) {
+    /* Scroll progress bar under the navbar */
+    .progress::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px; transform-origin: left; background: linear-gradient(90deg, var(--accent), var(--keyword), var(--string)); animation: grow linear; animation-timeline: scroll(); }
+  }
+}
+
+@keyframes spawn { from { opacity: 0; translate: 0 36px; scale: 0.94; } }
+@keyframes rise { from { opacity: 0; translate: 0 24px; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes type-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes grow { from { scale: 0 1; } }
+@keyframes pulse { 50% { opacity: 0.4; } }
