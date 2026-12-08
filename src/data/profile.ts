@@ -100,6 +100,7 @@ export type Project = {
   privateCode?: boolean;
   image?: string;
   demo?: string;
+  appStore?: string;
   repo?: string;
 };
 
@@ -113,7 +114,8 @@ export const projects: Project[] = [
       "Full-stack development on a mobile payments app backed by BAC, used to send and receive money across Central America. Worked on the app interface and the services and APIs behind it.",
     tech: ["React Native", "React", "Node.js", "REST APIs"],
     image: "/projects/kash-app.png",
-    demo: "https://apps.apple.com/cr/app/kash/id1476122795",
+    demo: "https://kash.app/en",
+    appStore: "https://apps.apple.com/cr/app/kash/id1476122795",
   },
   {
     title: "LegalZoom",
@@ -123,7 +125,8 @@ export const projects: Project[] = [
       "Full-stack development on a US online legal services platform for business formation, trademarks and estate planning. Worked on user-facing features and their backend integrations.",
     tech: ["React", "TypeScript", "Python", "FastAPI", "REST APIs"],
     image: "/projects/legalzoom.png",
-    demo: "https://apps.apple.com/us/app/legalzoom/id6760735891",
+    demo: "https://www.legalzoom.com",
+    appStore: "https://apps.apple.com/us/app/legalzoom/id6760735891",
   },
   {
     title: "FIS Digital One Commercial",

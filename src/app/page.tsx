@@ -117,7 +117,8 @@ export default function Home() {
                   </p>
                   )}
                   <div className="flex gap-3">
-                    {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary">{p.demo.includes("apps.apple.com") ? "App Store" : p.repo ? "Live site" : "Product page"} ↗</a>}
+                    {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary">{p.repo ? "Live site" : "Website"} ↗</a>}
+                    {p.appStore && <a href={p.appStore} target="_blank" rel="noopener noreferrer" className="btn">App Store ↗</a>}
                     {p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer" className="btn">Code ↗</a>}
                   </div>
                 </div>
