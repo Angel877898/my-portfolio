@@ -20,7 +20,7 @@ export const experience = [
     company: "GlobalLogic",
     description:
       "Full-stack work for FIS: shipping features for a new money transfer mobile app and integrating its backend services and APIs.",
-    tech: ["React Native", "iOS", "Android", "REST APIs"],
+    tech: ["React Native", "iOS", "Android", "REST APIs", "Python"],
   },
   {
     period: "Aug 2024 – Jun 2025",
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     privateCode: true,
     description:
       "Full-stack development of a new money transfer mobile app for iOS and Android, plus the integration of its backend services and APIs.",
-    tech: ["React Native", "Node.js", "REST APIs"],
+    tech: ["React Native", "Node.js", "REST APIs", "Python"],
     demo: "https://www.fisglobal.com/products/digital-one-commercial",
   },
   {
