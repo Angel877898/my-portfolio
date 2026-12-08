@@ -79,9 +79,8 @@ export const education = {
 };
 
 export const story = [
-  "I studied Software Engineering at Universidad Autónoma de Querétaro, where I also started working as a software engineer. Since then I've built products at GE Aerospace, consultancies and fintech teams serving the US and Latin America.",
-  "My work usually sits where the product meets the system: screens people use every day, the APIs behind them, and the tests that keep both from breaking. For the past two years that has meant payments and money transfers, where details matter.",
-  "I like picking up whatever the problem needs, whether that's a React Native screen, a Node.js service or a Python script.",
+  "I have a Software Engineering degree from Universidad Autónoma de Querétaro and have built products in aerospace, consulting and fintech.",
+  "I often work directly with clients to understand their requirements and explain solutions in plain language, then turn them into screens, APIs and tests.",
 ];
 
 export const principles = [
