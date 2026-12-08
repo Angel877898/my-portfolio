@@ -129,15 +129,6 @@ export const projects: Project[] = [
     appStore: "https://apps.apple.com/us/app/legalzoom/id6760735891",
   },
   {
-    title: "FIS Digital One Commercial",
-    company: "GlobalLogic",
-    privateCode: true,
-    description:
-      "Full-stack development of a new money transfer mobile app for iOS and Android, plus the integration of its backend services and APIs.",
-    tech: ["React Native", "Node.js", "REST APIs", "Python"],
-    demo: "https://www.fisglobal.com/products/digital-one-commercial",
-  },
-  {
     title: "El Fisio Orlando",
     company: "Client project",
     description: "Landing page for a physiotherapist, with guided video programs, WhatsApp booking, FAQ, map and structured data for search engines.",
@@ -145,6 +136,15 @@ export const projects: Project[] = [
     image: "/projects/fisio-orlando.jpg",
     demo: "https://elfisioorlando.com/",
     repo: "https://github.com/Angel877898/H-fisioOrlando",
+  },
+  {
+    title: "FIS Digital One Commercial",
+    company: "GlobalLogic",
+    privateCode: true,
+    description:
+      "Full-stack development of a new money transfer mobile app for iOS and Android, plus the integration of its backend services and APIs.",
+    tech: ["React Native", "Node.js", "REST APIs", "Python"],
+    demo: "https://www.fisglobal.com/products/digital-one",
   },
   {
     title: "DataBass",
