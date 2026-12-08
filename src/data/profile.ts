@@ -79,9 +79,9 @@ export const education = {
 };
 
 export const story = [
-  "I have a Software Engineering degree from Universidad Autónoma de Querétaro and have built products in aerospace, consulting and fintech.",
-  "I often work directly with clients to understand their requirements and explain solutions in plain language, then turn them into screens, APIs and tests.",
-  "I enjoy picking up whatever the problem needs, whether that's a React Native screen, a Node.js service or a Python script.",
+  "For 5+ years I've built web and mobile products in aerospace and fintech, including a new money transfer app for iOS and Android and payment features used across Central America.",
+  "I've led development on new systems and back my work with unit and integration tests, so releases carry fewer surprises.",
+  "I work directly with clients to clarify requirements and explain solutions in plain language.",
 ];
 
 export const principles = [
