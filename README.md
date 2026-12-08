@@ -1,6 +1,6 @@
 # Angel Hernandez — Portfolio
 
-Personal portfolio of a Full-Stack Software Engineer, designed around a code-editor theme with an interactive terminal.
+Personal portfolio of a Software Engineer, designed around a code-editor theme with an interactive terminal.
 
 ![Home page with the interactive terminal](docs/preview.jpg)
 

@@ -1,14 +1,14 @@
 // All portfolio content lives here. Edit this file to update the site.
 export const profile = {
   name: "Angel Hernandez",
-  title: "Full-Stack Software Engineer",
+  title: "Software Engineer",
   location: "Querétaro, Mexico",
   email: "angel877898@gmail.com",
   github: "https://github.com/angel877898",
   linkedin: "https://linkedin.com/in/angelhernandezmaldonado",
   tagline: "I build web and mobile products end to end, from user interfaces to APIs and databases.",
   summary: [
-    "Full-Stack Software Engineer with 5+ years of experience building web and mobile products, from user interfaces to APIs and databases. I've worked across fintech and aerospace, using TypeScript, React, React Native, Node.js, Python and FastAPI.",
+    "Software Engineer with 5+ years of experience building web and mobile products, from user interfaces to APIs and databases. I've worked across fintech and aerospace, using TypeScript, React, React Native, Node.js, Python and FastAPI.",
     "I care about reliable, well-tested software and I adapt quickly to new stacks.",
   ],
 };
