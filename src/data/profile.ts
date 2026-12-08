@@ -28,7 +28,7 @@ export const experience = [
     company: "Elevation Ideas",
     description:
       "Full-stack work on Kash, a Central American payment app, with features on mobile and web.",
-    tech: ["React Native", "React", "Vue.js"],
+    tech: ["React Native", "React", "GraphQL"],
   },
   {
     period: "Feb 2024 – Jul 2024",
@@ -51,7 +51,7 @@ export const experience = [
     company: "GE Aerospace",
     description:
       "Designed and developed full-stack applications, and wrote unit and integration tests to reduce production bugs.",
-    tech: ["React", "React Native", "Vue.js", "Python"],
+    tech: ["React", "React Native", "Vue.js", "Python", "FastAPI"],
   },
   {
     period: "Jan 2020 – Jan 2021",
@@ -81,6 +81,7 @@ export const education = {
 export const story = [
   "I have a Software Engineering degree from Universidad Autónoma de Querétaro and have built products in aerospace, consulting and fintech.",
   "I often work directly with clients to understand their requirements and explain solutions in plain language, then turn them into screens, APIs and tests.",
+  "I enjoy picking up whatever the problem needs, whether that's a React Native screen, a Node.js service or a Python script.",
 ];
 
 export const principles = [

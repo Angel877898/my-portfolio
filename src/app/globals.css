@@ -124,13 +124,3 @@ body {
 @keyframes type-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes grow { from { scale: 0 1; } }
 @keyframes pulse { 50% { opacity: 0.4; } }
-
-/* Glow on project cards, with a light sweep on hover. */
-#projects .card { position: relative; box-shadow: 0 0 24px -6px color-mix(in srgb, var(--accent) 45%, transparent); transition: box-shadow 300ms, border-color 300ms, translate 300ms; border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
-#projects .card:hover { border-color: var(--accent); box-shadow: 0 0 36px -4px color-mix(in srgb, var(--accent) 75%, transparent), 0 0 60px -10px color-mix(in srgb, var(--keyword) 70%, transparent); }
-
-@media (prefers-reduced-motion: no-preference) {
-  #projects .card:hover { translate: 0 -4px; }
-  #projects .card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.16) 50%, transparent 65%) no-repeat; background-size: 250% 100%; background-position: 150% 0; }
-  #projects .card:hover::after { background-position: -50% 0; transition: background-position 800ms ease; }
-}
